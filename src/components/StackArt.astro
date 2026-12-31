@@ -1,0 +1,161 @@
+---
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+---
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 490" aria-hidden="true" fill="none">
+  <defs>
+    <linearGradient id="base">
+      <stop stop-color="#aabce1" />
+      <stop offset=".06" stop-color="#f2f6ff" />
+      <stop offset=".49" stop-color="#ccdaff" />
+      <stop offset=".51" stop-color="#9eb3e7" />
+      <stop offset=".95" stop-color="#e2edff" />
+      <stop offset="1" stop-color="#c7d8fd" />
+    </linearGradient>
+    <linearGradient id="depth">
+      <stop stop-color="#497eff" />
+      <stop offset=".48" stop-color="#1848f3" />
+      <stop offset=".51" stop-color="#0928b5" />
+      <stop offset="1" stop-color="#4176fe" />
+    </linearGradient>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#96c1ff" />
+      <stop offset=".6" stop-color="#386aff" />
+      <stop offset="1" stop-color="#163deb" />
+    </linearGradient>
+    <linearGradient id="paper" x2=".6" y2="1">
+      <stop stop-color="#c9daff" />
+      <stop offset=".6" stop-color="#f5f9ff" />
+      <stop offset="1" stop-color="#e5edff" />
+    </linearGradient>
+    <filter id="shadow" x="-50%" width="200%" y="-60%" height="240%">
+      <feGaussianBlur stdDeviation="11" />
+    </filter>
+    <rect
+      id="plate"
+      x="-94"
+      y="-94"
+      width="188"
+      height="188"
+      rx="10"
+      transform="matrix(1 .52 -1 .52 0 0)"
+    />
+    <g id="ceramic" stroke="#819edc">
+      <use href="#plate" y="18" fill="#1d4bcb" opacity=".25" stroke="none" filter="url(#shadow)" />
+      <use href="#plate" y="13" fill="url(#base)" />
+      <use href="#plate" y="9" fill="url(#base)" stroke="#b1c4ec" />
+      <use href="#plate" fill="url(#paper)" />
+      <use href="#plate" transform="scale(.96)" stroke="white" />
+    </g>
+    <g id="block" stroke="#f4f8ff" stroke-width=".9" stroke-linejoin="round">
+      <path d="M0 -14 27 0 0 14 -27 0Z" fill="url(#sky)" />
+      <path d="M-27 0 0 14V44L-27 30Z" fill="#386cff" />
+      <path d="M27 0 0 14V44L27 30Z" fill="#153ccd" />
+    </g>
+    <g id="trace" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+      {[-2, -1, 0, 1, 2].map((i) => (
+        <g transform={"translate(" + i * 10 + " 0)"}>
+          <path d={"M0 36v20l" + i * 6 + " 12v" + (i % 2 ? 7 : 15)} />
+          <circle cx={i * 6} cy={i % 2 ? 75 : 83} r="2.3" fill="currentColor" />
+        </g>
+      ))}
+      <path d="M-50 64h-14V50m114 14h14V50" />
+    </g>
+  </defs>
+  <g stroke="#94acd7" stroke-width="1">
+    <path
+      d="M23 254h69l109-57m-203 91h97l67-35m-144 98 48-25h56l87-45M58 397l64-34h58l60-32M50 201h54l88 46m-41-187 365 190M86 276l388-202M51 302l363 189"
+      opacity=".48"
+    />
+    <path
+      stroke-dasharray="4 5"
+      d="M100 147v213m356-214v214M278 36v430M66 358 475 146M66 149l409 213"
+    />
+    {[
+      [59, 152],
+      [129, 93],
+      [395, 47],
+      [488, 422],
+      [143, 437],
+      [55, 374],
+    ].map(([x, y]) => (
+      <path d={"M" + x + " " + y + "m-5 0h10m-5-5v10"} />
+    ))}
+    {[
+      [23, 254],
+      [50, 201],
+      [58, 397],
+      [66, 326],
+      [95, 288],
+    ].map(([x, y]) => (
+      <circle cx={x} cy={y} r="3" fill="#fbfcfe" />
+    ))}
+  </g>
+  <g transform="translate(278 343)">
+    <use href="#plate" filter="url(#shadow)" y="27" fill="#2d60c8" opacity=".18" />
+    <use href="#ceramic" />
+    <g transform="matrix(1 .52 -1 .52 0 0)" color="#648cea">
+      {[0, 90, 180, 270].map((angle) => (
+        <use href="#trace" transform={"rotate(" + angle + ")"} />
+      ))}
+      {range(9).map((i) => (
+        <rect
+          x={(i % 3) * 25 - 35}
+          y={Math.floor(i / 3) * 25 - 35}
+          rx="3"
+          width="20"
+          height="20"
+          fill="#5178dc"
+        />
+      ))}
+    </g>
+  </g>
+  <g transform="translate(278 258)">
+    <use href="#plate" filter="url(#shadow)" y="25" fill="#1639ac" opacity=".5" />
+    <use href="#plate" y="17" fill="url(#depth)" stroke="#174ae3" />
+    <use href="#plate" y="11" fill="url(#depth)" stroke="#9bbfff" />
+    <use href="#plate" fill="url(#sky)" stroke="#2e66ed" />
+    <g transform="matrix(1 .52 -1 .52 0 0)" stroke="#e1efff">
+      {range(11).map((i) => (
+        <path
+          d={"M-88 " + (i * 16 - 80) + "h176 M" + (i * 16 - 80) + " -88v176"}
+          stroke-width=".6"
+          opacity=".44"
+        />
+      ))}
+      {range(5).map((i) => (
+        <g>
+          <circle cx={i * 32 - 64} cy={64} r="2" fill="white" />
+          <circle cy={i * 32 - 64} cx={64} r="2" fill="white" />
+        </g>
+      ))}
+    </g>
+  </g>
+  <g transform="translate(278 174)">
+    <use href="#plate" y="29" fill="#0329a6" opacity=".46" filter="url(#shadow)" />
+    <use href="#ceramic" />
+    <g transform="matrix(1 .52 -1 .52 0 0)" color="#3566e8">
+      {[0, 90, 180, 270].map((angle) => (
+        <use href="#trace" transform={"rotate(" + angle + ")"} />
+      ))}
+      <rect x="-48" y="-48" width="96" height="96" rx="4" fill="#92affb" stroke="#4777fa" />
+    </g>
+    {range(3).map((z) =>
+      range(3).map((x) =>
+        range(3).map((y) => <use href="#block" x={(x - y) * 29} y={(x + y) * 15 - 61 - 33 * z} />),
+      ),
+    )}
+  </g>
+  <g stroke="#5982eb" stroke-width="1.2">
+    {[
+      [345, 111, 83],
+      [417, 285, 232],
+      [407, 384, 373],
+    ].map(([x, y, h]) => (
+      <g>
+        <path d={"M" + x + " " + y + "H" + (460 - (y - h)) + "L460 " + h + "H494"} />
+        <circle cx={x} cy={y} r="4" fill="#2856eb" stroke="#fff" />
+      </g>
+    ))}
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+---
+import { base, siteConfig as s } from "../config";
+const layers = [
+  ["Agents", "Three agents draft checks, design scenarios and write validation code.", 0],
+  ["Retrieval", "PageIndex follows the protocol’s table of contents to find evidence.", 0],
+  ["Data", "Related tables connect contracts to producers and fund allocations.", 2],
+] as const;
+---
+
+<figure class="stack" aria-label="Interactive AI stack. Select a layer for a project example.">
+  <img
+    src={base + "stack.svg"}
+    width="600"
+    height="490"
+    alt=""
+    decoding="async"
+    fetchpriority="high"
+  />
+  {layers.map(([name, description, id], i) => (
+    <div class={"layer l" + i}>
+      <button aria-expanded="false" aria-controls={"note" + i}>
+        {name}
+        <span>+</span>
+      </button>
+      <div id={"note" + i} class="note" hidden>
+        {description}
+        <a class="textlink" href={base + "work/" + s.projects[id].slug + "/"}>
+          See case study ↗
+        </a>
+      </div>
+    </div>
+  ))}
+</figure>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".layer button");
+  function collapse() {
+    buttons.forEach((b) => {
+      b.setAttribute("aria-expanded", "false");
+      b.nextElementSibling!.setAttribute("hidden", "");
+    });
+  }
+  buttons.forEach(
+    (b) =>
+      (b.onclick = () => {
+        const expand = b.getAttribute("aria-expanded") === "false";
+        collapse();
+        if (expand) {
+          b.setAttribute("aria-expanded", "true");
+          b.nextElementSibling!.removeAttribute("hidden");
+        }
+      }),
+  );
+  document.addEventListener("click", (e) => {
+    if (!(e.target as Element).closest(".layer")) collapse();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.querySelector<HTMLButtonElement>(".layer button[aria-expanded=true]")?.focus();
+      collapse();
+    }
+  });
+</script>

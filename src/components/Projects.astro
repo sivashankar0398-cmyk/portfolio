@@ -1,0 +1,54 @@
+---
+import { base, siteConfig as s } from "../config";
+import { ArrowUpRight } from "@lucide/astro";
+import Illustration from "./Illustration.astro";
+---
+
+<section id="work">
+  <div class="between worktitle">
+    <h2>Selected work</h2>
+    <div class="filters" role="group" aria-label="Filter case studies">
+      {["All", "Healthcare", "Insurance"].map((label, i) => (
+        <button aria-pressed={i === 0} data-filter={i}>
+          {label}
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="projects">
+    {s.projects.map((p, i) => (
+      <a class="project" href={base + "work/" + p.slug + "/"} data-topic={i < 2 ? 1 : 2}>
+        <div class={"art a" + i}>
+          <Illustration id={i} />
+          <span class="serial">
+            0{i + 1} / {p.company === "Quantiphi" ? p.company : "TCS"}
+          </span>
+          <span class="jump">
+            <ArrowUpRight />
+          </span>
+        </div>
+        <h3>
+          {p.name}
+          {i === 2 ? " (NL-to-SQL)" : ""}
+        </h3>
+        <p>{p.description}</p>
+        <div class="mono">{p.skills.slice(0, 3).join("  ·  ")}</div>
+      </a>
+    ))}
+  </div>
+</section>
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  filters.forEach(
+    (b) =>
+      (b.onclick = () => {
+        filters.forEach((other) => other.setAttribute("aria-pressed", String(other === b)));
+        document
+          .querySelectorAll<HTMLElement>("[data-topic]")
+          .forEach(
+            (card) =>
+              (card.hidden = b.dataset.filter !== "0" && b.dataset.filter !== card.dataset.topic),
+          );
+      }),
+  );
+</script>

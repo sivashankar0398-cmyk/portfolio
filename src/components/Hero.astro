@@ -1,0 +1,28 @@
+---
+import { siteConfig as s } from "../config";
+import { ArrowDown, Mail, MapPin } from "@lucide/astro";
+import Stack from "./Stack.astro";
+---
+
+<section class="hero">
+  <div class="intro">
+    <div class="location">
+      <MapPin />
+      {s.location}
+    </div>
+    <h1>
+      {s.name}<span>.</span>
+      <em>{s.title}</em>
+    </h1>
+    <p>{s.aboutMe}</p>
+    <div class="row">
+      <a class="btn primary" href="#work">
+        View work <ArrowDown />
+      </a>
+      <a class="btn" href="#contact">
+        <Mail /> Get in touch
+      </a>
+    </div>
+  </div>
+  <Stack />
+</section>

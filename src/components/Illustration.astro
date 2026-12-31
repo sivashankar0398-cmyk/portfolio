@@ -1,0 +1,139 @@
+---
+import {
+  FileText,
+  Network,
+  ListChecks,
+  Braces,
+  Workflow,
+  Search,
+  Database,
+  Table2,
+  MessagesSquare,
+  FileCheck,
+  Shapes,
+  ScanText,
+} from "@lucide/astro";
+const { id } = Astro.props;
+const icons = [
+  [FileText, Network, ListChecks],
+  [ScanText, Braces, Workflow],
+  [MessagesSquare, Database, Table2],
+  [FileCheck, Search, Shapes],
+][id];
+---
+
+<svg
+  class="diagram"
+  viewBox="0 0 530 220"
+  aria-hidden="true"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <g transform="translate(265 121)">
+    {[0, 1, 2].map((i) => (
+      <g transform={"translate(0 " + i * 9 + ")"}>
+        <path
+          d="M-298 46h70l62-60h77l38 30H44l33-30h96l66 60h60"
+          opacity=".44"
+          stroke-width=".85"
+        />
+        <path d="M-282 6h56l38 31h75l39-32H78l34 32h74l32-31h70" opacity=".55" stroke-width=".8" />
+      </g>
+    ))}
+    <path
+      d="M-248 -15h69l45 37h273l41-37h66M-185 65h101l35-24h103l35 24h91"
+      stroke-dasharray="3 4"
+      opacity=".6"
+    />
+    {[-1, 1].map((i) => (
+      <g transform={"scale(" + i + ",1)"} fill="currentColor">
+        <circle r="3.5" cx="212" cy="6" />
+        <circle r="3" cx="103" cy="37" />
+        <circle r="3" cx="231" cy="64" />
+      </g>
+    ))}
+    {icons.map((Icon, i) => (
+      <g
+        transform={
+          "translate(" +
+          (i - 1) * 137 +
+          " " +
+          (i === 1 ? -12 : 8) +
+          ") scale(" +
+          (i === 1 ? 1.12 : 0.8) +
+          ")"
+        }
+      >
+        {i === 1 && id === 2 ? (
+          <g>
+            {[14, -9, -32].map((offset) => (
+              <g transform={"translate(0 " + offset + ")"}>
+                <path d="M-52 0v18a52 19 0 0 0 104 0V0" fill="currentColor" />
+                <ellipse rx="52" ry="19" fill="var(--tile)" stroke-width="1.5" />
+                <ellipse rx="45" ry="15" fill="currentColor" opacity=".15" />
+                <circle cx="27" cy="25" r="2" fill="white" />
+                <circle cx="34" cy="23" r="2" fill="white" />
+              </g>
+            ))}
+          </g>
+        ) : i === 1 && (id === 1 || id === 3) ? (
+          <g>
+            {[0, 1, 2].map((j) => (
+              <g transform={"matrix(1 .35 0 1 " + (-17 - j * 18) + " " + (-64 + j * 9) + ")"}>
+                <rect
+                  width="82"
+                  height="94"
+                  rx="7"
+                  fill={j === 2 ? "currentColor" : "var(--tile)"}
+                  stroke-width="1.5"
+                />
+                {j === 2 && (
+                  <g stroke="white">
+                    <path d="M13 15h40M13 23h54M13 31h24" opacity=".75" />
+                    <g transform="translate(16 37)">
+                      <Icon color="white" size={48} />
+                    </g>
+                  </g>
+                )}
+              </g>
+            ))}
+          </g>
+        ) : (
+          <g>
+            {[19, 10, 0].map((y, j) => (
+              <g transform={"translate(0 " + y + ")"}>
+                <rect
+                  x="-46"
+                  y="-46"
+                  width="92"
+                  height="92"
+                  rx="11"
+                  transform="matrix(1 .49 -1 .49 0 0)"
+                  fill={j === 2 && i === 1 ? "currentColor" : "var(--tile)"}
+                  stroke-width="1.25"
+                />
+                {j !== 2 && (
+                  <rect
+                    x="-43"
+                    y="-43"
+                    width="86"
+                    height="86"
+                    rx="10"
+                    transform="matrix(1 .49 -1 .49 0 0)"
+                    fill="currentColor"
+                    opacity=".15"
+                  />
+                )}
+              </g>
+            ))}
+            <g transform="matrix(1 .49 -1 .49 0 0) translate(-24 -24)">
+              <Icon size={48} color={i === 1 ? "white" : "currentColor"} stroke-width={1.65} />
+            </g>
+          </g>
+        )}
+      </g>
+    ))}
+  </g>
+</svg>

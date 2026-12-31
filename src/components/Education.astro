@@ -1,0 +1,27 @@
+---
+import { siteConfig } from "../config";
+const hasEducation = siteConfig.education && siteConfig.education.length > 0;
+---
+
+{hasEducation && (
+  <section id="education" class="split">
+    <h2>
+      Education &amp;
+      <br /> certifications
+    </h2>
+    {siteConfig.education.map((edu) => (
+      <div>
+        <div class="between">
+          <h3>{edu.degree}</h3>
+          <span class="dates">{edu.dateRange}</span>
+        </div>
+        <p>{edu.school}</p>
+        <ul>
+          {edu.achievements.map((achievement) => (
+            <li>{achievement}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+)}

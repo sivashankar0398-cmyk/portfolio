@@ -1,0 +1,62 @@
+---
+import { ArrowUp, ArrowUpRight, Copy, Download, Mail } from "@lucide/astro";
+import { siteConfig as s } from "../config";
+---
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>
+      Get in touch<span>.</span>
+    </h2>
+    <p>
+      I’m based in Bengaluru and happy to discuss applied AI, ML engineering and partner-facing
+      roles.
+    </p>
+    <div class="links">
+      <a href={"mailto:" + s.social.email}>
+        <Mail />
+        {s.social.email}
+      </a>
+      <button
+        id="copy"
+        class="icon"
+        data-email={s.social.email}
+        aria-label="Copy email"
+        title="Copy email"
+      >
+        <Copy />
+      </button>
+      <a href={s.social.linkedin} rel="noopener" target="_blank">
+        LinkedIn <ArrowUpRight />
+      </a>
+    </div>
+    <div role="status" id="status"></div>
+    <div class="bottom">
+      <span>
+        © {new Date().getFullYear()} {s.name}
+      </span>
+      <a href={s.resume} target="_blank" rel="noopener">
+        View resume <ArrowUpRight />
+      </a>
+      <a href={s.resume} download>
+        Download resume <Download />
+      </a>
+      <a href="#main" aria-label="Back to top" class="icon">
+        <ArrowUp />
+      </a>
+    </div>
+  </div>
+</footer>
+<script>
+  const copy = document.querySelector<HTMLButtonElement>("#copy")!;
+  const status = document.getElementById("status")!;
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(copy.dataset.email!);
+      status.textContent = "Email copied.";
+    } catch {
+      status.textContent = "Select the email address above to copy it.";
+    }
+    setTimeout(() => (status.textContent = ""), 3500);
+  };
+</script>

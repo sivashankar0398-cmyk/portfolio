@@ -1,0 +1,91 @@
+---
+import Shell from "../../layouts/Shell.astro";
+import Demo from "../../components/Demo.astro";
+import Illustration from "../../components/Illustration.astro";
+import { ArrowLeft, ArrowDown, ArrowRight } from "@lucide/astro";
+import { base, siteConfig as s } from "../../config";
+import "../../styles/case.css";
+export function getStaticPaths() {
+  return s.projects.map((p, id) => ({ params: { slug: p.slug }, props: { p, id } }));
+}
+const { p, id } = Astro.props;
+const next = s.projects[(id + 1) % s.projects.length];
+---
+
+<Shell title={p.name + " | " + s.name} description={p.description}>
+  <article class="study">
+    <a class="textlink back" href={base + "#work"}>
+      <ArrowLeft /> Selected work
+    </a>
+    <div class="studyhead">
+      <div>
+        <div class="eyebrow">
+          Case study 0{id + 1} / {p.company}
+        </div>
+        <h1>{p.name}</h1>
+        <p>{p.description}</p>
+        <a class="btn primary" href="#demo">
+          {p.action}
+          <ArrowDown />
+        </a>
+      </div>
+      <div class={"art a" + id}>
+        <Illustration id={id} />
+      </div>
+    </div>
+    <div class="facts">
+      <div>
+        <strong>Project status</strong>
+        {p.status}
+      </div>
+      <div>
+        <strong>Domain</strong>
+        {p.domain}
+      </div>
+      <div>
+        <strong>Technology</strong>
+        {p.skills.join(" · ")}
+      </div>
+    </div>
+    <section class="prose">
+      <h2>The problem</h2>
+      <p>{p.problem}</p>
+      <p>
+        <strong>Who used the workflow</strong> {p.users}
+      </p>
+      <h2>My role</h2>
+      <p>{p.ownership}</p>
+      <h2>System architecture</h2>
+    </section>
+    <ol class="flow">
+      {p.flow.map((item, i) => (
+        <li>
+          {item}
+          {i < p.flow.length - 1 && <ArrowRight />}
+        </li>
+      ))}
+    </ol>
+    <Demo id={id} />
+    <div class="prose">
+      {p.sections.map(([heading, ...paragraphs]) => (
+        <section>
+          <h2>{heading}</h2>
+          {paragraphs.map((t) => (
+            <p>{t}</p>
+          ))}
+        </section>
+      ))}
+      <h2>Outcome</h2>
+      <p>{p.outcome}</p>
+      <h2>What I learned</h2>
+      <p>{p.lesson}</p>
+    </div>
+    <a class="nextcase" href={base + "work/" + next.slug + "/"}>
+      <div class="eyebrow">Next case study</div>
+      <div class="between">
+        <h3>{next.name}</h3>
+        <ArrowRight />
+      </div>
+    </a>
+  </article>
+</Shell>

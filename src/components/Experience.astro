@@ -1,0 +1,38 @@
+---
+import { siteConfig, base } from "../config";
+const hasExperience = siteConfig.experience && siteConfig.experience.length > 0;
+---
+
+{hasExperience && (
+  <section id="experience" class="split">
+    <div>
+      <h2>Experience</h2>
+      <p>4+ years in software engineering and applied AI.</p>
+    </div>
+    <div>
+      {siteConfig.experience.map((exp) => (
+        <article class="position">
+          <div class="between">
+            <h3>{exp.title}</h3>
+            <span class="dates">{exp.dateRange}</span>
+          </div>
+          <strong>
+            {exp.company} · {exp.location}
+          </strong>
+          {exp.bullets.map((bullet) => (
+            <p>{bullet}</p>
+          ))}
+          <div class="row">
+            {siteConfig.projects
+              .filter((p) => p.company === exp.company)
+              .map((p) => (
+                <a class="textlink" href={base + "work/" + p.slug + "/"}>
+                  {p.short} ↗
+                </a>
+              ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
