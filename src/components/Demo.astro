@@ -1,0 +1,150 @@
+---
+import { stages, passages, queries, documents } from "../data/demos";
+
+const { id } = Astro.props;
+const names = [
+  "Clinical review explorer",
+  "Protocol playground",
+  "Natural language to SQL",
+  "Insurance document search",
+];
+const choices = [stages, passages, queries, documents][id];
+---
+
+<section class="demo" id="demo">
+  <div class="eyebrow">Illustration · Fictional data</div>
+  <h2>{names[id]}</h2>
+  <p>
+    {
+      [
+        "Try a reviewer’s decision at each stage of a fictional study.",
+        "Choose a passage from the fictional Lumen study to see a proposed check.",
+        "Choose a question to see sample SQL and precomputed results. The tables and records are fictional.",
+        "Choose a question to compare a sample answer with its sources.",
+      ][id]
+    }
+  </p>
+  <div
+    class="choices"
+    role="group"
+    aria-label={["Review stage", "Protocol passage", "Insurance question", "Document question"][id]}
+  >
+    {choices.map((ch, i) => (
+      <button aria-pressed={i === 0} aria-controls={"example" + i}>
+        {ch.name}
+      </button>
+    ))}
+  </div>
+  <div aria-live="polite">
+    {id === 0 &&
+      stages.map((stage, i) => (
+        <div class="output" id={"example" + i} hidden={i !== 0}>
+          <h3>{stage.title}</h3>
+          <blockquote>{stage.example}</blockquote>
+          <div class="review" data-correct={stage.correct} data-reason={stage.why}>
+            <h4>{stage.question}</h4>
+            <div class="row">
+              {[stage.a, stage.b].map((label, n) => (
+                <button class="btn small" data-answer={n} aria-pressed="false">
+                  {label}
+                </button>
+              ))}
+            </div>
+            <p role="status" class="review-result"></p>
+          </div>
+        </div>
+      ))}
+    {id === 1 &&
+      passages.map((ex, i) => (
+        <div class="output" id={"example" + i} hidden={i !== 0}>
+          <h3>Lumen study · p. {ex.page}</h3>
+          <blockquote>{ex.quote}</blockquote>
+          <div class="twocol">
+            <div>
+              <h4>Proposed check</h4>
+              <p>{ex.meaning}</p>
+            </div>
+            <div>
+              <h4>Reviewer’s note</h4>
+              <p>{ex.review}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    {id === 2 &&
+      queries.map((q, i) => (
+        <div class="output" id={"example" + i} hidden={i !== 0}>
+          <h3>{q.question}</h3>
+          <div class="twocol">
+            <div>
+              <h4>Example SQL</h4>
+              <pre>{q.sql}</pre>
+              <h4>Sample table relationship</h4>
+              <code>{q.relation}</code>
+            </div>
+            <div>
+              <h4>Returned records</h4>
+              <table>
+                <thead>
+                  <tr>
+                    {q.headers.map((h) => (
+                      <th scope="col">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {q.rows.map((row) => (
+                    <tr>
+                      {row.map((cell) => (
+                        <td>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p>{q.result}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    {id === 3 &&
+      documents.map((doc, i) => (
+        <div class="output" id={"example" + i} hidden={i !== 0}>
+          <h3>{doc.question}</h3>
+          <div class="twocol">
+            {doc.evidence.map(([ref, quote], n) => (
+              <div>
+                <h4>
+                  [{n + 1}] {ref}
+                </h4>
+                <blockquote>{quote}</blockquote>
+              </div>
+            ))}
+          </div>
+          <h4>Answer with sources</h4>
+          <p>{doc.answer}</p>
+        </div>
+      ))}
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>(".review").forEach((panel) => {
+    const options = panel.querySelectorAll<HTMLButtonElement>("[data-answer]");
+    options.forEach(
+      (b) =>
+        (b.onclick = () => {
+          options.forEach((other) => other.setAttribute("aria-pressed", String(b === other)));
+          const match = b.dataset.answer === panel.dataset.correct;
+          panel.querySelector(".review-result")!.textContent =
+            (match ? "Correct. " : "Take another look. ") + panel.dataset.reason;
+        }),
+    );
+  });
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>(".choices button")];
+  const panels = [...document.querySelectorAll<HTMLElement>(".output")];
+  function select(i: number) {
+    buttons.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+    panels.forEach((p, j) => (p.hidden = i !== j));
+  }
+  buttons.forEach((b, i) => (b.onclick = () => select(i)));
+</script>

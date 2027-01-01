@@ -5,7 +5,7 @@ export const siteConfig = {
   title: "Applied AI Engineer",
   location: "Bengaluru, India",
   description:
-    "Sivashankar S, Applied AI Engineer in Bengaluru. Selected AI projects in clinical review, natural language queries and insurance document search.",
+    "Sivashankar S, Applied AI Engineer in Bengaluru. Explore four engineering case studies on clinical review agents, protocol evidence, insurance data and retrieval.",
   social: {
     email: "sivashankar0398@gmail.com",
     linkedin: "https://www.linkedin.com/in/sivashankar-s-107685353/",
@@ -22,7 +22,7 @@ export const siteConfig = {
       location: "NVIDIA Practice · Bengaluru",
       bullets: [
         "I design AI workflows for clinical review and work with specialists to evaluate the results.",
-        "I also work with the go-to-market team on AI tools for clinical reviewers.",
+        "I co-designed a clinical review plugin and built its agentic layer for internal demonstrations.",
       ],
     },
     {
@@ -56,7 +56,7 @@ export const siteConfig = {
     ],
     [
       "Cloud platforms",
-      "Microsoft Azure (Azure Blob Storage, Cosmos DB), AWS (Amazon Textract, EC2, Lambda, RDS)",
+      "Microsoft Azure (Azure Blob Storage, Cosmos DB), AWS (Amazon Textract, EC2, Lambda)",
     ],
     ["Infrastructure, storage and orchestration", "Docker, Celery, PostgreSQL, Linux"],
     [
@@ -84,4 +84,31 @@ export const siteConfig = {
       "Healthcare and life sciences, clinical data management, insurance and policy administration",
     ],
   ],
+  decisions: [
+    [
+      "Reliable orchestration",
+      "Parallel work can speed up a review but overwhelm a shared service. I limit how much runs at once.",
+      0,
+    ],
+    [
+      "Context-aware retrieval",
+      "Two policies may use the same wording. I check whether a passage belongs to the right product before relying on it.",
+      3,
+    ],
+    [
+      "Human oversight",
+      "When a study requirement is ambiguous, I leave the decision with a clinical reviewer.",
+      0,
+    ],
+    [
+      "LLM evaluation",
+      "I compare generated checks with expert examples. A disagreement gives reviewers a specific rule to inspect.",
+      0,
+    ],
+    [
+      "Enterprise integration",
+      "I use the Model Context Protocol (MCP) to connect an agent to application tools. Reviewers can then check its proposals against source material.",
+      1,
+    ],
+  ] as const,
 };

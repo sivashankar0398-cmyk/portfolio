@@ -31,25 +31,32 @@ with sync_playwright() as playwright:
     page.on('console', lambda e: errors.append(e.text) if e.type=='error' else None)
     page.on('response', lambda r: errors.append(r.url) if r.status>=400 else None)
     page.goto(root)
-    links = page.locator('#experience .textlink').evaluate_all('a=>a.map(el=>el.href)')
-    projects = page.locator('.project').evaluate_all('items => items.map(el => [el.querySelector("h3").lastChild.textContent.trim(), el.querySelector("p").textContent.trim()])')
+    links = page.locator('.project').evaluate_all('a=>a.map(el=>el.href)')
     assert len(set(links)) == 4
     for width in [1440,820,390,320]:
         page.set_viewport_size({'width':width,'height':900})
         page.goto(root)
         page.keyboard.press('Tab')
         assert page.locator('.skip').evaluate("e=>e===document.activeElement")
-        assert page.locator('.project:visible').count()==4
-        assert page.locator('#work button, .demo, #decisions, .layer button').count()==0
-        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        for button in page.locator('.layer button').all():
+            button.press('Enter')
+            assert page.locator('.note:visible').count()==1
+            page.keyboard.press('Escape')
+            assert not page.locator('.note:visible').count()
+        for n in [1,2,0]:
+            page.locator(f'[data-filter="{n}"]').click()
+            assert page.locator('.project:visible').count()==(2 if n else 4)
         if width<=900:
             page.locator('#toggle').click()
             assert page.locator('nav').is_visible()
             page.keyboard.press('Escape')
             assert not page.locator('nav').is_visible()
             page.locator('#toggle').click()
-        page.locator('nav a').first.click()
-        assert page.url==root+'#work'
+        page.locator('nav a').nth(1).click()
+        assert page.url==root+'#decisions'
+        for item in page.locator('details').all():
+            item.locator('summary').press('Enter')
+            assert item.locator('p').is_visible()
         page.locator('#theme').click()
         theme=page.locator('html').get_attribute('data-theme')
         page.reload()
@@ -66,10 +73,20 @@ with sync_playwright() as playwright:
             assert link.startswith(root+'work/')
             assert page.goto(link).ok and page.reload().ok
             assert page.locator('h1').count()==1
-            assert page.locator('h1').inner_text()==projects[i][0]
-            assert page.locator('.summary p').inner_text()==projects[i][1]
-            assert not page.locator('main button, .demo').count()
-            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            page.locator('.studyhead a').click()
+            assert page.url.endswith('#demo')
+            for j in [1,2,0]:
+                page.locator('.choices button').nth(j).press('Enter')
+                assert page.locator('.output:visible').get_attribute('id')==f'example{j}'
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (width,i,j)
+                if i==0:
+                    panel=page.locator('.output:visible')
+                    for answer in [0,1]:
+                        panel.locator('[data-answer]').nth(answer).click()
+                        correct=int(panel.locator('.review').get_attribute('data-correct'))
+                        assert panel.locator('.review-result').inner_text().startswith('Correct.' if correct==answer else 'Take another look.')
+            page.locator('.nextcase').click()
+            assert page.url==links[(i+1)%4]
             page.locator('.back').click()
             assert page.url==root+'#work'
         print('Pass',width,flush=True)
