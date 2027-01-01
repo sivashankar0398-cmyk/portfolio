@@ -21,8 +21,8 @@ export const siteConfig = {
       dateRange: "July 2025 – Present",
       location: "NVIDIA Practice · Bengaluru",
       bullets: [
-        "I design AI workflows for clinical review and work with specialists to evaluate the results.",
-        "I co-designed a clinical review plugin and built its agentic layer for internal demonstrations.",
+        "I worked with three client teams to design a clinical review workflow that keeps domain experts in control of approvals. I built the retrieval, orchestration and evaluation components.",
+        "I also co-designed a reusable Codex plugin with my technical lead and built its agentic layer for internal pre-sales demonstrations.",
       ],
     },
     {
@@ -31,8 +31,8 @@ export const siteConfig = {
       dateRange: "May 2022 – June 2025",
       location: "Chennai",
       bullets: [
-        "I supported policy changes, document generation and production investigations for an insurance platform.",
-        "I built tools to query policy records and retrieve guidance from insurance documents.",
+        "I supported an insurance platform spanning 16+ products. I worked on policy data changes and checked the documents generated after each change, from development through UAT and production support.",
+        "I built conversational tools for investigating policy records and finding guidance in insurance documents.",
       ],
     },
   ],
@@ -56,7 +56,7 @@ export const siteConfig = {
     ],
     [
       "Cloud platforms",
-      "Microsoft Azure (Azure Blob Storage, Cosmos DB), AWS (Amazon Textract, EC2, Lambda)",
+      "Microsoft Azure (Azure Blob Storage, Cosmos DB), AWS (Amazon Textract, EC2, Lambda, RDS)",
     ],
     ["Infrastructure, storage and orchestration", "Docker, Celery, PostgreSQL, Linux"],
     [
@@ -86,28 +86,38 @@ export const siteConfig = {
   ],
   decisions: [
     [
-      "Reliable orchestration",
-      "Parallel work can speed up a review but overwhelm a shared service. I limit how much runs at once.",
+      "Why use PageIndex for long protocols?",
+      "During UAT, a passage could match the right clinical concept and still describe the wrong visit. I used PageIndex to navigate the protocol’s table of contents before selecting text. This trades dependence on embedding similarity for dependence on a usable document structure.",
       0,
     ],
     [
-      "Context-aware retrieval",
-      "Two policies may use the same wording. I check whether a passage belongs to the right product before relying on it.",
-      3,
-    ],
-    [
-      "Human oversight",
-      "When a study requirement is ambiguous, I leave the decision with a clinical reviewer.",
+      "Where did parallelism need a limit?",
+      "A sequential pass took about 90 minutes to generate 70–80 checks. LangGraph Send let me divide that work by dataset. I capped simultaneous model calls at six to respect provider limits, even when more datasets were ready.",
       0,
     ],
     [
-      "LLM evaluation",
-      "I compare generated checks with expert examples. A disagreement gives reviewers a specific rule to inspect.",
+      "Why allow only one regeneration?",
+      "A critique can catch a reference to a field missing from the study. It cannot decide what the study team meant by an ambiguous requirement. I allowed one correction with the critique attached, then sent unresolved cases to an expert.",
       0,
     ],
     [
-      "Enterprise integration",
-      "I use the Model Context Protocol (MCP) to connect an agent to application tools. Reviewers can then check its proposals against source material.",
+      "What happens when a review takes days?",
+      "The graph interrupts at an approval point and PostgreSQL stores its state. The three teams can review independently. Celery runs background work when it is ready to resume, without keeping a worker waiting for a person.",
+      0,
+    ],
+    [
+      "How does MCP connect an agent to a study?",
+      "Codex Skills describe the task. Specialized subagents call tools through the Model Context Protocol to fetch protocol pages, map fields, validate a structured check and store it. Separating tool calls from instructions made the evidence path easier to demonstrate.",
+      1,
+    ],
+    [
+      "How did I evaluate generated checks?",
+      "I built a separate LLM-as-a-Judge workflow to compare checks and test plans with examples written by subject matter experts. The comparison surfaces discrepancies for review. A judge can share a generator’s blind spots, so expert approval remains a separate decision.",
+      0,
+    ],
+    [
+      "What did I bring to technical pre-sales?",
+      "Reviewers in the earlier engagement needed to see both the source page and the corresponding dataset field. I carried those requirements into a reusable plugin and worked with the go-to-market team on an internal demonstration using a protocol-to-check workflow.",
       1,
     ],
   ] as const,

@@ -79,12 +79,13 @@ with sync_playwright() as playwright:
                 page.locator('.choices button').nth(j).press('Enter')
                 assert page.locator('.output:visible').get_attribute('id')==f'example{j}'
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (width,i,j)
-                if i==0:
-                    panel=page.locator('.output:visible')
-                    for answer in [0,1]:
-                        panel.locator('[data-answer]').nth(answer).click()
-                        correct=int(panel.locator('.review').get_attribute('data-correct'))
-                        assert panel.locator('.review-result').inner_text().startswith('Correct.' if correct==answer else 'Take another look.')
+            if i==0:
+                page.locator('summary').click()
+                for result in ['fixed','missing']:
+                    page.locator(f'[data-review="{result}"]').click()
+                    assert ('checkpoint' if result=='fixed' else 'Escalate') in page.locator('.review-result').inner_text()
+                page.locator('.next:visible').click()
+                assert page.locator('#example1').is_visible()
             page.locator('.nextcase').click()
             assert page.url==links[(i+1)%4]
             page.locator('.back').click()
