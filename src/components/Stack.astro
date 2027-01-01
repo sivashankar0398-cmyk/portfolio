@@ -1,13 +1,8 @@
 ---
-import { base, siteConfig as s } from "../config";
-const layers = [
-  ["Agents", "AI agents help reviewers turn study requirements into checks.", 0],
-  ["Retrieval", "Document structure helps locate the relevant evidence.", 0],
-  ["Data", "A question in plain language can draw on several related records.", 2],
-] as const;
+import { base } from "../config";
 ---
 
-<figure class="stack" aria-label="Interactive AI stack. Select a layer for a project example.">
+<figure class="stack" aria-hidden="true">
   <img
     src={base + "stack.svg"}
     width="600"
@@ -16,47 +11,7 @@ const layers = [
     decoding="async"
     fetchpriority="high"
   />
-  {layers.map(([name, description, id], i) => (
-    <div class={"layer l" + i}>
-      <button aria-expanded="false" aria-controls={"note" + i}>
-        {name}
-        <span>+</span>
-      </button>
-      <div id={"note" + i} class="note" hidden>
-        {description}
-        <a class="textlink" href={base + "work/" + s.projects[id].slug + "/"}>
-          See case study ↗
-        </a>
-      </div>
-    </div>
+  {["Agents", "Retrieval", "Data"].map((label, i) => (
+    <span class={"layer l" + i}>{label}</span>
   ))}
 </figure>
-<script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>(".layer button");
-  function collapse() {
-    buttons.forEach((b) => {
-      b.setAttribute("aria-expanded", "false");
-      b.nextElementSibling!.setAttribute("hidden", "");
-    });
-  }
-  buttons.forEach(
-    (b) =>
-      (b.onclick = () => {
-        const expand = b.getAttribute("aria-expanded") === "false";
-        collapse();
-        if (expand) {
-          b.setAttribute("aria-expanded", "true");
-          b.nextElementSibling!.removeAttribute("hidden");
-        }
-      }),
-  );
-  document.addEventListener("click", (e) => {
-    if (!(e.target as Element).closest(".layer")) collapse();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      document.querySelector<HTMLButtonElement>(".layer button[aria-expanded=true]")?.focus();
-      collapse();
-    }
-  });
-</script>

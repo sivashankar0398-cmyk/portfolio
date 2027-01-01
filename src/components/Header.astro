@@ -10,8 +10,8 @@ import { base, siteConfig as s } from "../config";
       {s.name}
     </a>
     <nav aria-label="Main" id="nav">
-      {["Work", "Decisions", "Experience", "Skills", "Contact"].map((label) => (
-        <a href={base + "#" + label.toLowerCase()}>{label}</a>
+      {["Projects", "Experience", "Skills", "Contact"].map((label) => (
+        <a href={base + "#" + (label === "Projects" ? "work" : label.toLowerCase())}>{label}</a>
       ))}
     </nav>
     <div class="actions">

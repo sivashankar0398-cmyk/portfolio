@@ -1,80 +1,41 @@
 ---
 import Shell from "../../layouts/Shell.astro";
-import Demo from "../../components/Demo.astro";
-import Illustration from "../../components/Illustration.astro";
-import { ArrowLeft, ArrowDown, ArrowRight } from "@lucide/astro";
-import { base, siteConfig as s } from "../../config";
-import "../../styles/case.css";
+import { ArrowLeft } from "@lucide/astro";
+import { base, siteConfig } from "../../config";
+
 export function getStaticPaths() {
-  return s.projects.map((p, id) => ({ params: { slug: p.slug }, props: { p, id } }));
+  return siteConfig.projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
 }
-const { p, id } = Astro.props;
-const next = s.projects[(id + 1) % s.projects.length];
+const { project } = Astro.props;
 ---
 
-<Shell title={p.name + " | " + s.name} description={p.description}>
-  <article class="study">
+<Shell title={project.name + " | " + siteConfig.name} description={project.description}>
+  <article class="summary">
     <a class="textlink back" href={base + "#work"}>
-      <ArrowLeft /> Selected work
+      <ArrowLeft /> All projects
     </a>
-    <div class="studyhead">
-      <div>
-        <div class="eyebrow">
-          Case study 0{id + 1} / {p.company}
-        </div>
-        <h1>{p.name}</h1>
-        <p>{p.description}</p>
-        <a class="btn primary" href="#demo">
-          {p.action}
-          <ArrowDown />
-        </a>
-      </div>
-      <div class={"art a" + id}>
-        <Illustration id={id} />
-      </div>
-    </div>
-    <div class="facts">
-      <div>
-        <strong>Project status</strong>
-        {p.status}
-      </div>
-      <div>
-        <strong>Domain</strong>
-        {p.domain}
-      </div>
-      <div>
-        <strong>Technology</strong>
-        {p.skills.join(" · ")}
-      </div>
-    </div>
-    <section class="prose">
-      <h2>The problem</h2>
-      <p>{p.problem}</p>
-      <h2>My role</h2>
-      <p>{p.ownership}</p>
-      <h2>Workflow overview</h2>
-    </section>
-    <ol class="flow">
-      {p.flow.map((item, i) => (
-        <li>
-          {item}
-          {i < p.flow.length - 1 && <ArrowRight />}
-        </li>
-      ))}
-    </ol>
-    <Demo id={id} />
-    <div class="prose">
-      <h2>Design decision</h2>
-      <p>{p.decision}</p>
-      <h2>Outcome</h2>
-      <p>{p.outcome}</p>
-    </div>
-    <a class="nextcase" href={base + "work/" + next.slug + "/"}>
-      <div class="eyebrow">Next case study</div>
-      <div class="between">
-        <h3>{next.name}</h3>
-        <ArrowRight />
-      </div>
-    </a>
+    <h1>{project.name}</h1>
+    <p>{project.description}</p>
   </article>
 </Shell>
+<style>
+  .summary {
+    max-width: 880px;
+    margin: auto;
+    padding: clamp(35px, 6vw, 92px) 0 clamp(60px, 9vw, 125px);
+  }
+  h1 {
+    font-size: clamp(34px, 5.2vw, 66px);
+    font-weight: 620;
+    letter-spacing: -0.06em;
+    margin: 36px 0 22px;
+  }
+  p {
+    max-width: 64ch;
+    font-size: clamp(17px, 1.6vw, 21px);
+    line-height: 1.7;
+  }
+</style>

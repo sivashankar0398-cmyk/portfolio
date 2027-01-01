@@ -4,41 +4,16 @@ import Hero from "../components/Hero.astro";
 import Projects from "../components/Projects.astro";
 import Experience from "../components/Experience.astro";
 import Education from "../components/Education.astro";
-import { base, siteConfig as s } from "../config";
-import { Plus, ArrowUpRight } from "@lucide/astro";
+import { siteConfig as s } from "../config";
 ---
 
 <Shell>
   <Hero />
   <Projects />
-  <section class="split" id="decisions">
-    <h2>
-      Engineering
-      <br /> decisions
-    </h2>
-    <div>
-      {s.decisions.map(([q, a, id]) => (
-        <details>
-          <summary>
-            {q}
-            <Plus />
-          </summary>
-          <p>{a}</p>
-          <a class="textlink" href={base + "work/" + s.projects[id].slug + "/"}>
-            {s.projects[id].short}
-            <ArrowUpRight />
-          </a>
-        </details>
-      ))}
-    </div>
-  </section>
   <Experience />
   <section class="split" id="skills">
     <div>
       <h2>Technical skills</h2>
-      <p>
-        See how I used these tools in the <a href="#work">case studies</a>.
-      </p>
     </div>
     <dl>
       {s.skills.map(([a, b]) => (
