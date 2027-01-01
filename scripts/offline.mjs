@@ -6,6 +6,7 @@ const pages = Object.fromEntries(routes.map((r) => [r, read(r + "index.html").to
 const files = [
   "favicon.svg",
   "stack.svg",
+  "sivashankar.webp",
   "Sivashankar-S-Resume.pdf",
   ...readdirSync("dist/fonts")
     .filter((s) => s.endsWith(".woff2"))

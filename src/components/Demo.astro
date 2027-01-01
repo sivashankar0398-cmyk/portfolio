@@ -1,10 +1,10 @@
 ---
 import { stages, passages, queries, documents } from "../data/demos";
-import { ArrowRight } from "@lucide/astro";
+
 const { id } = Astro.props;
 const names = [
-  "Architecture explorer",
-  "Agentic AI playground",
+  "Clinical review explorer",
+  "Protocol playground",
   "Natural language to SQL",
   "Insurance document search",
 ];
@@ -12,38 +12,25 @@ const choices = [stages, passages, queries, documents][id];
 ---
 
 <section class="demo" id="demo">
-  <div class="eyebrow">Interactive simulation</div>
+  <div class="eyebrow">Illustration · Fictional data</div>
   <h2>{names[id]}</h2>
   <p>
     {
       [
-        "Select an agent to inspect its inputs, work and decisions. This simplified diagram uses a fictional visit example.",
-        "Select a passage from the fictional Lumen protocol. Follow the sample MCP calls from page evidence to a review specification.",
-        "Choose a question about a fictional dataset. Queries and result tables are precomputed examples.",
-        "Choose a question to see two matching excerpts from fictional policies. Retrieval and answers are prewritten.",
+        "Try a reviewer’s decision at each stage of a fictional study.",
+        "Choose a passage from the fictional Lumen study to see a proposed check.",
+        "Choose a question to see sample SQL and precomputed results.",
+        "Choose a question to compare a sample answer with its sources.",
       ][id]
-    }{" "}
-    No live services or client data.
+    }
   </p>
-  {id === 0 && (
-    <div class="approval">
-      <span>Draft check</span>
-      <ArrowRight />
-      <span>Critique</span>
-      <ArrowRight />
-      <span>SME approval</span>
-      <ArrowRight />
-      <span>Resume</span>
-    </div>
-  )}
   <div
     class="choices"
     role="group"
-    aria-label={["Agent", "Protocol passage", "Insurance question", "Document question"][id]}
+    aria-label={["Review stage", "Protocol passage", "Insurance question", "Document question"][id]}
   >
     {choices.map((ch, i) => (
       <button aria-pressed={i === 0} aria-controls={"example" + i}>
-        {id === 0 && <small>Agent 0{i + 1}</small>}
         {ch.name}
       </button>
     ))}
@@ -52,78 +39,34 @@ const choices = [stages, passages, queries, documents][id];
     {id === 0 &&
       stages.map((stage, i) => (
         <div class="output" id={"example" + i} hidden={i !== 0}>
-          <h3>
-            {stage.type} · {stage.name}
-          </h3>
-          <dl>
-            <div>
-              <dt>Inputs</dt>
-              <dd>{stage.input}</dd>
-            </div>
-            <div>
-              <dt>Responsibilities</dt>
-              <dd>{stage.work}</dd>
-            </div>
-            <div>
-              <dt>Output</dt>
-              <dd>{stage.output}</dd>
-            </div>
-            <div>
-              <dt>Decision &amp; review</dt>
-              <dd>{stage.gate}</dd>
-            </div>
-          </dl>
-          {i === 0 && (
-            <details class="review">
-              <summary>Simulate a missing metadata field</summary>
-              <p>
-                The draft refers to <code>VISIT.day</code> but the dictionary contains{" "}
-                <code>VISIT.date</code>. The critique requests a correction.
-              </p>
-              <div class="row">
-                <button class="textlink" data-review="fixed">
-                  Retry with a mapped field
+          <h3>{stage.title}</h3>
+          <blockquote>{stage.example}</blockquote>
+          <div class="review" data-correct={stage.correct} data-reason={stage.why}>
+            <h4>{stage.question}</h4>
+            <div class="row">
+              {[stage.a, stage.b].map((label, n) => (
+                <button class="btn small" data-answer={n} aria-pressed="false">
+                  {label}
                 </button>
-                <button class="textlink" data-review="missing">
-                  Retry with no match
-                </button>
-              </div>
-              <p role="status" class="review-result"></p>
-            </details>
-          )}
-          <button class="textlink next">
-            {i === 2 ? "Back to check generation" : "Next · " + stages[i + 1].name}
-            <ArrowRight />
-          </button>
+              ))}
+            </div>
+            <p role="status" class="review-result"></p>
+          </div>
         </div>
       ))}
     {id === 1 &&
       passages.map((ex, i) => (
         <div class="output" id={"example" + i} hidden={i !== 0}>
-          <h3>Lumen protocol · p. {ex.page}</h3>
+          <h3>Lumen study · p. {ex.page}</h3>
           <blockquote>{ex.quote}</blockquote>
-          <p>{ex.meaning}</p>
           <div class="twocol">
             <div>
-              <h4>Simulated tool calls</h4>
-              <code>retrieve_page({ex.page})</code>
-              <p>Source passage located.</p>
-              <code>map_fields()</code>
-              {ex.mapping.map((line) => (
-                <p>{line}</p>
-              ))}
-              <code>validate_check()</code>
-              <p>
-                <strong>
-                  {ex.field
-                    ? "Fields matched. Awaiting reviewer approval."
-                    : "Blocked. Ask an expert to resolve the missing field."}
-                </strong>
-              </p>
+              <h4>Proposed check</h4>
+              <p>{ex.meaning}</p>
             </div>
             <div>
-              <h4>Draft specification</h4>
-              <pre>{JSON.stringify({when:ex.condition,required:ex.field,flag_if:"missing",page:ex.page,state:ex.field?"pending_review":"unmapped"},null,2)}</pre>
+              <h4>Reviewer’s note</h4>
+              <p>{ex.review}</p>
             </div>
           </div>
         </div>
@@ -134,7 +77,7 @@ const choices = [stages, passages, queries, documents][id];
           <h3>{q.question}</h3>
           <div class="twocol">
             <div>
-              <h4>Generated SQL</h4>
+              <h4>Example SQL</h4>
               <pre>{q.sql}</pre>
               <h4>Table relationship</h4>
               <code>{q.relation}</code>
@@ -185,13 +128,17 @@ const choices = [stages, passages, queries, documents][id];
   </div>
 </section>
 <script>
-  document.querySelectorAll<HTMLButtonElement>("[data-review]").forEach((button) => {
-    button.onclick = () => {
-      document.querySelector(".review-result")!.textContent =
-        button.dataset.review === "fixed"
-          ? "The field now exists. Save the checkpoint and wait for the teams to approve the check before generating scenarios."
-          : "The single retry is spent. Escalate to an expert and keep the workflow paused. No scenarios run for this check.";
-    };
+  document.querySelectorAll<HTMLElement>(".review").forEach((panel) => {
+    const options = panel.querySelectorAll<HTMLButtonElement>("[data-answer]");
+    options.forEach(
+      (b) =>
+        (b.onclick = () => {
+          options.forEach((other) => other.setAttribute("aria-pressed", String(b === other)));
+          const match = b.dataset.answer === panel.dataset.correct;
+          panel.querySelector(".review-result")!.textContent =
+            (match ? "Correct. " : "Take another look. ") + panel.dataset.reason;
+        }),
+    );
   });
   const buttons = [...document.querySelectorAll<HTMLButtonElement>(".choices button")];
   const panels = [...document.querySelectorAll<HTMLElement>(".output")];
@@ -200,13 +147,4 @@ const choices = [stages, passages, queries, documents][id];
     panels.forEach((p, j) => (p.hidden = i !== j));
   }
   buttons.forEach((b, i) => (b.onclick = () => select(i)));
-  document.querySelectorAll<HTMLButtonElement>(".next").forEach(
-    (b, i) =>
-      (b.onclick = () => {
-        const next = (i + 1) % buttons.length;
-        select(next);
-        buttons[next].focus({ preventScroll: true });
-        buttons[next].scrollIntoView({ block: "center" });
-      }),
-  );
 </script>

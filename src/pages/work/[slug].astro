@@ -50,12 +50,9 @@ const next = s.projects[(id + 1) % s.projects.length];
     <section class="prose">
       <h2>The problem</h2>
       <p>{p.problem}</p>
-      <p>
-        <strong>Who used the workflow</strong> {p.users}
-      </p>
       <h2>My role</h2>
       <p>{p.ownership}</p>
-      <h2>System architecture</h2>
+      <h2>Workflow overview</h2>
     </section>
     <ol class="flow">
       {p.flow.map((item, i) => (
@@ -67,18 +64,10 @@ const next = s.projects[(id + 1) % s.projects.length];
     </ol>
     <Demo id={id} />
     <div class="prose">
-      {p.sections.map(([heading, ...paragraphs]) => (
-        <section>
-          <h2>{heading}</h2>
-          {paragraphs.map((t) => (
-            <p>{t}</p>
-          ))}
-        </section>
-      ))}
+      <h2>Design decision</h2>
+      <p>{p.decision}</p>
       <h2>Outcome</h2>
       <p>{p.outcome}</p>
-      <h2>What I learned</h2>
-      <p>{p.lesson}</p>
     </div>
     <a class="nextcase" href={base + "work/" + next.slug + "/"}>
       <div class="eyebrow">Next case study</div>
